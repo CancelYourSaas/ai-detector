@@ -1,0 +1,31 @@
+{
+  "name": "@cjintheloop/ai-detector",
+  "version": "0.1.0",
+  "description": "Flags AI-sounding copy in sites and repos before Google does: explainable tell rules + a local open-weights classifier, as an MCP server, CLI and git-push gate.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "ai-detector": "dist/cli.js" },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "eval": "node scripts/eval.ts",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "^0.2.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "node-html-parser": "^9.0.7",
+    "onnxruntime-node": "^1.31.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.6",
+    "typescript": "^5.9.3"
+  }
+}
