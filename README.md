@@ -1,6 +1,22 @@
 # ai-detector
 
-Finds copy that reads as AI-written before it ships: in a repo, in a push, or on a live site. Every flag says which line and what to change.
+Finds copy that reads as AI-written before it ships: in a repo, in a push, or on a live site. Every flag says which line and what to change. Runs locally, free.
+
+## Install
+
+Claude Code:
+
+```bash
+claude mcp add ai-detector -- npx -y @cancelyoursaas/ai-detector
+```
+
+Any MCP client (JSON config):
+
+```json
+{ "mcpServers": { "ai-detector": { "command": "npx", "args": ["-y", "@cancelyoursaas/ai-detector"] } } }
+```
+
+Tools: `analyze_text`, `scan_files`, `scan_site`. From source: `npm install && npm run build`, then use `node dist/cli.js` in place of `npx -y @cancelyoursaas/ai-detector`.
 
 Two engines, both local and free:
 - **Tell rules** (`src/rules.ts`): phrase and structure patterns from Wikipedia's *Signs of AI writing*, [blader/humanizer](https://github.com/blader/humanizer), [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop), plus signals measured on 2026 Claude copy (clipped "X, not Y" contrasts, lists of three, missing human voice).
@@ -9,20 +25,17 @@ Two engines, both local and free:
 ## Use
 
 ```bash
-npm install && npm run build
-claude mcp add -s user ai-detector -- node $PWD/dist/cli.js      # MCP: analyze_text, scan_files, scan_site
-
-node dist/cli.js scan ~/projects/mysite          # repo copy: md/mdx/html/astro/vue/svelte/jsx/tsx/locale json
-node dist/cli.js scan https://mysite.com         # live site: sitemap or crawl, near-duplicates, thin pages
-node dist/cli.js check                           # files changed vs upstream; exit 1 if any is likely-ai
-echo "some copy" | node dist/cli.js text
+npx -y @cancelyoursaas/ai-detector scan ~/projects/mysite          # repo copy: md/mdx/html/astro/vue/svelte/jsx/tsx/locale json
+npx -y @cancelyoursaas/ai-detector scan https://mysite.com         # live site: sitemap or crawl, near-duplicates, thin pages
+npx -y @cancelyoursaas/ai-detector check                           # files changed vs upstream; exit 1 if any is likely-ai
+echo "some copy" | npx -y @cancelyoursaas/ai-detector text
 ```
 
 Flags: `--json`, `--no-model`, `--limit N`. Env: `AI_DETECTOR_THRESHOLD` (default 49), `AI_DETECTOR_MODEL=off`, `AI_DETECTOR_SKIP=1`.
 
-**Push gate (Claude Code):** a `PreToolUse` hook on Bash runs `dist/cli.js hook`. When the command is a `git push`, it scans the changed content files and blocks (exit 2) if any is likely-ai, giving Claude the lines to rewrite. It handles `cd repo && git push`, `git -C dir push`, wrappers like `sudo`/`bash -c`, and skips branch deletes. The classifier joins only once cached (run `scan` once); it never downloads during a push. Other commands return in ~50 ms. Override once with `AI_DETECTOR_SKIP=1 git push`.
+**Push gate (Claude Code):** a `PreToolUse` hook on Bash runs `npx -y @cancelyoursaas/ai-detector hook`. When the command is a `git push`, it scans the changed content files and blocks (exit 2) if any is likely-ai, giving Claude the lines to rewrite. It handles `cd repo && git push`, `git -C dir push`, wrappers like `sudo`/`bash -c`, and skips branch deletes. The classifier joins only once cached (run `scan` once); it never downloads during a push. Other commands return in ~50 ms. Override once with `AI_DETECTOR_SKIP=1 git push`.
 
-**Push gate (plain git):** `printf '#!/bin/sh\nexec node /path/to/ai-detector/dist/cli.js check\n' > .git/hooks/pre-push && chmod +x .git/hooks/pre-push`
+**Push gate (plain git):** `printf '#!/bin/sh\nexec npx -y @cancelyoursaas/ai-detector check\n' > .git/hooks/pre-push && chmod +x .git/hooks/pre-push`
 
 Skipped: tests, build output, `node_modules`, agent docs (CLAUDE.md, AGENTS.md, SKILL.md), changelogs, and legal pages (privacy, terms, cookies), whose formal boilerplate trips the voice signal.
 
