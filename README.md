@@ -48,3 +48,9 @@ Caveats: thresholds were tuned on this same data and the landing-page set is sma
 What this means:
 - **No tool reliably detects current Claude copy.** Claude in 2026 avoids nearly every classic tell. It uses "delve", em dashes and "Furthermore" less often than people do. What still gives it away is structure: clipped contrasts, lists of three, and no human voice. The classifier, trained on 2023-era models, missed most of it.
 - Google does not penalise AI text as such. It demotes scaled, templated and unhelpful content site-wide. `scan_site` reports near-duplicate and thin pages for that reason, and the advice pushes toward first-hand specifics.
+
+## License
+
+[Elastic License 2.0](LICENSE) (source-available). Free to use, including at work. You may not offer it to others as
+a hosted or managed service, or remove or work around any license checks. For other terms, contact
+support@cancelyoursaas.com.

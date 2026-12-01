@@ -2,13 +2,21 @@
   "name": "@cancelyoursaas/ai-detector",
   "version": "0.1.0",
   "description": "Flags AI-sounding copy in sites and repos before Google does: explainable tell rules + a local open-weights classifier, as an MCP server, CLI and git-push gate.",
-  "license": "MIT",
+  "license": "Elastic-2.0",
   "type": "module",
-  "bin": { "ai-detector": "dist/cli.js" },
+  "bin": {
+    "ai-detector": "dist/cli.js"
+  },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "files": ["dist", "README.md", "LICENSE"],
-  "engines": { "node": ">=22.18" },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "prepare": "npm run build",
@@ -27,5 +35,8 @@
   "devDependencies": {
     "@types/node": "^22.20.6",
     "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
