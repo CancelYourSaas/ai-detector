@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { analyzeText, voiceMarks } from "../src/analyze.ts";
 import { sourceText, markdownText } from "../src/extract.ts";
-import { PUSH, changedFiles, isContentFile, parsePush } from "../src/files.ts";
+import { PUSH, changedFiles, scanFiles, isContentFile, parsePush } from "../src/files.ts";
 import { styleHits } from "../src/analyze.ts";
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -169,4 +169,25 @@ test("Swedish FAQ voice and bracketed copy are not chat residue or placeholders"
     const a = await analyzeText(t, { model: false });
     assert.ok(a.hits.some((h) => h.rule === "chat-residue" || h.rule === "placeholder"), t);
   }
+});
+
+test("scanFiles reports files too short to score", async () => {
+  const d = mkdtempSync(join(tmpdir(), "aid-"));
+  writeFileSync(join(d, "tiny.md"), "Just a few words here.");
+  const skipped: { file: string; reason: string }[] = [];
+  assert.deepEqual(await scanFiles([join(d, "tiny.md")], { base: d, skipped }), []);
+  assert.deepEqual(skipped, [{ file: "tiny.md", reason: "too short to score" }]);
+});
+
+test("server version matches package.json", async () => {
+  const { createServer } = await import("../src/server.ts");
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  assert.equal((createServer() as any).server._serverInfo.version, pkg.version);
+});
+
+test("check outside a git repo prints a clear message and exits non-zero", () => {
+  const d = mkdtempSync(join(tmpdir(), "aid-"));
+  const r = spawnSync("node", [new URL("../src/cli.ts", import.meta.url).pathname, "check"], { cwd: d, encoding: "utf8", env: { ...process.env, GIT_CEILING_DIRECTORIES: tmpdir() } });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /Not a git repository/);
 });

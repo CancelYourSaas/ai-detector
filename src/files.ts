@@ -59,12 +59,17 @@ export function walk(dir: string, max = 2000): string[] {
 
 export type FileResult = { file: string } & Pick<Analysis, "words" | "risk" | "verdict" | "styleScore" | "modelScore" | "voice" | "summary"> & { hits: { line: number; label: string; text: string; advice: string }[] };
 
-export async function scanFiles(files: string[], opts: { model?: boolean; base?: string } = {}): Promise<FileResult[]> {
+export type SkippedFile = { file: string; reason: string };
+
+export async function scanFiles(files: string[], opts: { model?: boolean; base?: string; skipped?: SkippedFile[] } = {}): Promise<FileResult[]> {
   const out: FileResult[] = [];
   for (const f of files) {
     if (statSync(f).size > 1_000_000) continue; // ponytail: >1 MB is generated/minified, not hand-written copy
     const text = fileText(f, readFileSync(f, "utf8"));
-    if (text.split(/\s+/).filter(Boolean).length < 25) continue; // ponytail: too little copy to judge
+    if (text.split(/\s+/).filter(Boolean).length < 25) {
+      opts.skipped?.push({ file: opts.base ? relative(opts.base, f) : f, reason: "too short to score" }); // ponytail: too little copy to judge
+      continue;
+    }
     const a = await analyzeText(text, opts);
     out.push({ file: opts.base ? relative(opts.base, f) : f, words: a.words, risk: a.risk, verdict: a.verdict, styleScore: a.styleScore, modelScore: a.modelScore, voice: a.voice, summary: a.summary, hits: a.hits.filter((h) => h.rule !== "triad" && h.rule !== "ai-word-weak").slice(0, 25).map(({ line, label, text, advice }) => ({ line, label, text, advice })) });
   }

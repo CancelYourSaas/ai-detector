@@ -1,6 +1,6 @@
 {
   "name": "@cancelyoursaas/ai-detector",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Flags AI-sounding copy in sites and repos before Google does: explainable tell rules + a local open-weights classifier, as an MCP server, CLI and git-push gate.",
   "license": "Elastic-2.0",
   "type": "module",

@@ -10,6 +10,7 @@
 import { readFileSync } from "node:fs";
 // Only the push regex loads eagerly: the hook runs before every Bash call and must exit fast when it isn't a push.
 import { parsePush, PUSH } from "./push.ts";
+import type { SkippedFile } from "./files.ts";
 
 const argv = process.argv.slice(2);
 const [cmd, target] = argv;
@@ -78,7 +79,17 @@ async function main() {
     return void console.log(flag("--json") ? JSON.stringify(a, null, 2) : `risk ${a.risk} (${a.verdict}), style ${a.styleScore}, classifier ${a.modelScore ?? "n/a"}, voice ${a.voice ?? "n/a"}\n` + a.summary.map((s) => `- ${s.label} x${s.count}: ${s.advice}`).join("\n") + "\n" + a.hits.filter((h) => h.rule !== "triad").map((h) => `  L${h.line} ${h.label}: "${h.text}"`).join("\n"));
   }
   if (cmd === "check") {
-    const results = await scanFiles(changedFiles(target ?? process.cwd()), { model, base: target ?? process.cwd() });
+    let files: string[];
+    try {
+      files = changedFiles(target ?? process.cwd());
+    } catch {
+      log("Not a git repository. Run check inside a repo, or use `ai-detector scan <path>`.");
+      process.exitCode = 1;
+      return;
+    }
+    const skipped: SkippedFile[] = [];
+    const results = await scanFiles(files, { model, base: target ?? process.cwd(), skipped });
+    if (skipped.length) log(`ai-detector: skipped ${skipped.length} file(s) too short to score: ${skipped.map((s) => s.file).join(", ")}`);
     const bad = blocking(results);
     if (results.length) log(formatReport(results.filter((r) => r.verdict !== "clean")) || `ai-detector: ${results.length} changed file(s), all clean.`);
     if (bad.length) process.exitCode = 1;
@@ -94,8 +105,10 @@ async function main() {
       for (const d of r.nearDuplicatePairs.slice(0, 10)) console.log(`  dup ${d.similarity} ${d.a} ~ ${d.b}`);
       return;
     }
-    const results = await scanFiles(walk(target).slice(0, limit ?? 2000), { model, base: target });
+    const skipped: SkippedFile[] = [];
+    const results = await scanFiles(walk(target).slice(0, limit ?? 2000), { model, base: target, skipped });
     if (flag("--json")) return void console.log(JSON.stringify(results, null, 2));
+    if (skipped.length) log(`ai-detector: skipped ${skipped.length} file(s) too short to score: ${skipped.map((s) => s.file).join(", ")}`);
     console.log(formatReport(results.filter((r) => r.verdict !== "clean"), 30) || `${results.length} files, all clean.`);
     console.log(`\n${results.length} files: ${results.filter((r) => r.verdict === "likely-ai").length} likely-ai, ${results.filter((r) => r.verdict === "review").length} review`);
     return;
