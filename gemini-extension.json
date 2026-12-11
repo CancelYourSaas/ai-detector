@@ -1,0 +1,14 @@
+{
+  "name": "ai-detector",
+  "version": "0.2.2",
+  "description": "Flag AI-sounding copy in drafts, repos and live sites with explainable tell rules plus a local open-weights classifier. Also ships as a CLI and a git-push gate.",
+  "mcpServers": {
+    "ai-detector": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@cancelyoursaas/ai-detector"
+      ]
+    }
+  }
+}
