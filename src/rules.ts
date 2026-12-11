@@ -1,5 +1,5 @@
 /**
- * AI-writing tells. Sources: Wikipedia "Signs of AI writing" (WikiProject AI Cleanup), blader/humanizer (MIT),
+ * AI-writing tells (third-party notices: THIRD_PARTY_NOTICES.md). Sources: Wikipedia "Signs of AI writing" (WikiProject AI Cleanup), blader/humanizer (MIT),
  * hardikpandya/stop-slop (MIT), plus SaaS/marketing tells seen on AI-written landing pages.
  * weight = how strongly one hit points at AI. Weights were tuned on scripts/eval.ts (human pre-2022 web + RAID + 2026 Claude copy).
  */
