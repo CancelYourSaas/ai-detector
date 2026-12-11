@@ -16,7 +16,7 @@ Any MCP client (JSON config):
 { "mcpServers": { "ai-detector": { "command": "npx", "args": ["-y", "@cancelyoursaas/ai-detector"] } } }
 ```
 
-Tools: `analyze_text`, `scan_files`, `scan_site`. From source: `npm install && npm run build`, then use `node dist/cli.js` in place of `npx -y @cancelyoursaas/ai-detector`.
+Tools: `analyze_text`, `scan_files`, `scan_site`. `scan_site` only fetches public hosts: it stays on the starting origin, caps sitemap fetches at 10, and refuses private, loopback and link-local addresses, including redirects to them. From source: `npm install && npm run build`, then use `node dist/cli.js` in place of `npx -y @cancelyoursaas/ai-detector`.
 
 Two engines, both local and free:
 - **Tell rules** (`src/rules.ts`): phrase and structure patterns from Wikipedia's *Signs of AI writing*, [blader/humanizer](https://github.com/blader/humanizer), [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop), plus signals measured on 2026 Claude copy (clipped "X, not Y" contrasts, lists of three, missing human voice).
