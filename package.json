@@ -40,6 +40,10 @@
     "access": "public"
   },
   "homepage": "https://cancelyoursaas.com/mcp/ai-detector",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CancelYourSaas/ai-detector.git"
+  },
   "bugs": {
     "email": "support@cancelyoursaas.com"
   },
