@@ -1,6 +1,7 @@
 {
   "name": "@cancelyoursaas/ai-detector",
-  "version": "0.2.1",
+  "version": "0.2.2",
+  "mcpName": "io.github.CancelYourSaas/ai-detector",
   "description": "Flags AI-sounding copy in sites and repos before Google does: explainable tell rules + a local open-weights classifier, as an MCP server, CLI and git-push gate.",
   "license": "MIT",
   "type": "module",

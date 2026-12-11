@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.CancelYourSaas/ai-detector",
+  "title": "AI Detector",
+  "description": "Flag AI-sounding copy in drafts, repos and live sites with explainable rules and a local model.",
+  "repository": {
+    "url": "https://github.com/CancelYourSaas/ai-detector",
+    "source": "github"
+  },
+  "websiteUrl": "https://cancelyoursaas.com/mcp/ai-detector",
+  "version": "0.2.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@cancelyoursaas/ai-detector",
+      "version": "0.2.2",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
