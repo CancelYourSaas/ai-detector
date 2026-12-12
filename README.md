@@ -64,6 +64,14 @@ What this means:
 - **No tool reliably detects current Claude copy.** Claude in 2026 avoids nearly every classic tell. It uses "delve", em dashes and "Furthermore" less often than people do. What still gives it away is structure: clipped contrasts, lists of three, and no human voice. The classifier, trained on 2023-era models, missed most of it.
 - Google does not penalise AI text as such. It demotes scaled, templated and unhelpful content site-wide. `scan_site` reports near-duplicate and thin pages for that reason, and the advice pushes toward first-hand specifics.
 
+## Install as a Claude plugin
+
+The `plugin/` folder is a Claude plugin bundle (`plugin/.claude-plugin/plugin.json` and `plugin/.mcp.json`). Installing it registers this server as `ai-detector`, started with `npx -y @cancelyoursaas/ai-detector@0.2.2`. The version is pinned to the release the plugin was published with. It needs Node 18+. It does not install the push-gate hook described above; that stays a manual setting.
+
+The plugin folder is not part of the npm package and adds no hooks, commands or settings of its own.
+
+What it runs and contacts. The plugin runs the npm package above. Text is analysed on your machine and is not sent anywhere. The first time a text of 150 words or more is analysed, the classifier files (151 MB) are downloaded from Hugging Face into `~/.cache/ai-detector`; set `AI_DETECTOR_MODEL=off` to skip that. `scan_files` reads the files and folders you point it at, and `scan_site` fetches public pages from the site you give it. All three tools are read-only. The server has no telemetry.
+
 ## Try it on Glama
 
 [ai-detector on Glama](https://glama.ai/mcp/servers/CancelYourSaas/ai-detector) lists every tool this server exposes with its quality score, and you can test it online in the [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
