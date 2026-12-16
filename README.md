@@ -1,5 +1,7 @@
 # ai-detector
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cancelyoursaas-ai-detector-a3f6c8bc/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cancelyoursaas-ai-detector-a3f6c8bc)
+
 [![ai-detector MCP server](https://glama.ai/mcp/servers/CancelYourSaas/ai-detector/badges/score.svg)](https://glama.ai/mcp/servers/CancelYourSaas/ai-detector)
 
 Finds copy that reads as AI-written before it ships: in a repo, in a push, or on a live site. Every flag says which line and what to change. Runs locally, free.
